@@ -11,8 +11,27 @@ with open(fileName, "w", newline="") as file:
 
 print("file created")  # Print confirmation 
 
+# Function to verify clock-in and clock-out actions
+def verify(action):
+    with open(fileName, "r", newline="") as file:
+        rows = list(csv.reader(file))  # Read all rows
+
+    if len(rows) == 1:  # Check if only headers exist
+        lastAction = "OUT"
+    else:
+        lastAction = rows[-1][2]  # Get the most recent action
+
+    if action == lastAction:
+        print("Error: Already clocked", action.lower())
+        return False
+
+    return True
+
 # Function to clock in
 def clock_in():
+    if not verify("IN"):
+        return
+
     now = datetime.now()  # Get current date and time (2026-11-28 09:30:15.123456)
     date = now.strftime("%Y-%m-%d")  # Format date as year-month-day (2026-11-28)
     time = now.strftime("%H:%M:%S")  # Format time without microseconds (09:30:15)
@@ -25,6 +44,9 @@ def clock_in():
 
 # Function to clock out
 def clock_out():
+    if not verify("OUT"):
+        return
+    
     now = datetime.now()  # Get current date and time (2026-11-28 17:30:15.123456)
     date = now.strftime("%Y-%m-%d")  # Format date as year-month-day (2026-11-28)
     time = now.strftime("%H:%M:%S")  # Format time without microseconds (17:30:15)
@@ -81,5 +103,6 @@ def summary():
 
 # Main program
 clock_in()  # Call the function to test clock in function
+clock_in()  # Call the function again to test verify function prevents double clock in
 clock_out()  # Call the function to test clock out function
 summary()  # Call the function to display summary

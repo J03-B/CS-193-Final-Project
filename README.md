@@ -83,4 +83,7 @@ Total hours:    8.00
 - [x] Test the program, fix bugs, and finalize documentation.
 
 ## Demo
-[Video Walkthrough](https://drive.google.com/drive/folders/1lq3U1-tnHuKfnQi44BsAzV3bMpc5Xvb-)
+
+[Watch the Video Walkthrough (Google Drive)](https://drive.google.com/drive/folders/1lq3U1-tnHuKfnQi44BsAzV3bMpc5Xvb-)
+
+The Google Drive folder is accessible to anyone with the link.

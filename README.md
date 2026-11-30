@@ -15,7 +15,7 @@ The first version of the program includes:
 ## How It Works
 The program displays a menu that allows the user to clock in, clock out, view a summary, or exit. Each action is recorded in data.csv when the user successfully clocks in or out. The program calculates the duration of each completed work session and the total hours worked each day.
 
-![System Diagram](System%20Diagram.png)
+[View System Diagram (PDF)](System%20Diagram.pdf)
 
 ## Future Plans
 After completing the MVP, I plan to add:
